@@ -39,7 +39,7 @@
             text-align: center; z-index: 100; padding: 30px;
         }
 
-        .welcome-title { font-size: 2rem; margin-bottom: 20px; color: var(--ink-color); text-transform: uppercase; }
+        .welcome-title { font-size: 1.8rem; margin-bottom: 20px; color: var(--ink-color); text-transform: uppercase; }
         .welcome-credits { font-size: 1rem; margin-bottom: 40px; line-height: 1.5; color: #555; }
         .btn-start {
             background: var(--ink-color); color: var(--bg-color);
@@ -67,19 +67,18 @@
             padding: 10px; text-align: center;
         }
 
-        .teacher-sketch { width: 150px; height: 150px; animation: teacher-greet 4s infinite ease-in-out; }
-
+        .teacher-sketch { width: 140px; height: 140px; animation: teacher-greet 4s infinite ease-in-out; }
         @keyframes teacher-greet { 0%, 100% { transform: rotate(-2deg); } 50% { transform: rotate(2deg) translateY(-5px); } }
 
-        #feedback { font-weight: bold; margin-top: 10px; min-height: 1.4em; padding: 0 15px; font-size: 0.95rem; }
+        #feedback { font-weight: bold; margin-top: 10px; min-height: 3em; padding: 0 15px; font-size: 0.95rem; line-height: 1.2; }
         .correct-msg { color: var(--success-color); }
         .error-msg { color: var(--accent-color); }
 
         #dialogue-box { height: 55%; background: #fff; border-top: 5px solid var(--ink-color); padding: 20px; border-radius: 0 0 30px 30px; display: flex; flex-direction: column; }
-        #question-text { font-size: 1.1rem; line-height: 1.3; margin-bottom: 15px; font-weight: bold; }
+        #question-text { font-size: 1.05rem; line-height: 1.3; margin-bottom: 15px; font-weight: bold; }
         #options-container { display: flex; flex-direction: column; gap: 8px; overflow-y: auto; }
 
-        .btn { background: white; border: 3px solid var(--ink-color); padding: 10px 15px; border-radius: 15px; cursor: pointer; text-align: left; font-size: 0.85rem; transition: 0.2s; box-shadow: 4px 4px 0px var(--ink-color); }
+        .btn { background: white; border: 3px solid var(--ink-color); padding: 10px 15px; border-radius: 12px; cursor: pointer; text-align: left; font-size: 0.85rem; transition: 0.2s; box-shadow: 3px 3px 0px var(--ink-color); }
         .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink-color); }
         .btn-next { background: var(--ink-color); color: var(--bg-color); text-align: center; margin-top: 10px; font-weight: bold; }
 
@@ -90,7 +89,7 @@
 
 <div id="game-container">
     <div id="welcome-screen">
-        <h1 class="welcome-title">¡Bienvenido,<br>futuro preceptor/a!</h1>
+        <h1 class="welcome-title">Bienvenido/a,<br>Futuro Preceptor</h1>
         <p class="welcome-credits">
             Juego creado por:<br>
             <strong>Sara Noemi Ferreyra</strong><br>
@@ -127,93 +126,93 @@
 <script>
     const gameData = [
         {
-            q: "¿Cómo definirías un legajo institucional según la gestión escolar? [cite: 8, 9]",
+            q: "¿Cómo se define un legajo institucional en el ámbito escolar?",
             options: [
-                { t: "Conjunto ordenado de documentos que resguardan la vida administrativa, pedagógica y organizativa. [cite: 9]", c: true, r: "¡Correcto! Es la memoria documental de la escuela. [cite: 11]" },
-                { t: "Una carpeta para guardar únicamente las notas de los exámenes trimestrales.", c: false, r: "Incorrecto. También incluye datos administrativos y organizativos. [cite: 9, 10]" },
-                { t: "Un archivo digital donde los alumnos suben sus tareas diarias.", c: false, r: "Falso. Los legajos contienen antecedentes oficiales y normativa institucional. [cite: 10]" },
-                { t: "Un registro temporal que se destruye al finalizar cada ciclo lectivo.", c: false, r: "No. Debe garantizar la continuidad de la gestión escolar. [cite: 19]" }
+                { t: "Conjunto ordenado de documentos que resguardan la vida administrativa y pedagógica.", c: true, r: "Correcto. El legajo es la memoria documental de la escuela." },
+                { t: "Carpeta de archivos temporales que se actualizan cada trimestre.", c: false, r: "Incorrecto. Los legajos son registros permanentes y ordenados." },
+                { t: "Repositorio digital para las planificaciones de los docentes.", c: false, r: "Incorrecto. Incluye documentación oficial, no solo planificaciones." },
+                { t: "Espacio físico para guardar los boletines de calificaciones anuales.", c: false, r: "Incorrecto. Es mucho más amplio: incluye normativa, actas y antecedentes." }
             ]
         },
         {
-            q: "¿Cuál es el propósito fundamental de mantener los legajos en la escuela? [cite: 12, 13]",
+            q: "¿Cuál es el propósito fundamental de los legajos institucionales?",
             options: [
-                { t: "Organizar, registrar, resguardar y facilitar el acceso a la información institucional. [cite: 13]", c: true, r: "¡Exacto! Asegura la continuidad y transparencia. [cite: 18, 19]" },
-                { t: "Tener un registro de faltas para suspender alumnos rápidamente.", c: false, r: "Incorrecto. Su fin es el seguimiento de trayectorias y respaldo de decisiones. [cite: 15, 16]" },
-                { t: "Acumular papeles para cumplir con una formalidad sin importancia pedagógica.", c: false, r: "Falso. Cumple una función administrativa, pedagógica y legal. [cite: 5]" },
-                { t: "Mostrar a los padres las notas de otros compañeros para comparar desempeños.", c: false, r: "Error. Esto viola la confidencialidad de los datos personales. [cite: 57, 66]" }
+                { t: "Organizar, resguardar y facilitar el acceso a la información institucional.", c: true, r: "Correcto. Asegura la continuidad y la transparencia en la gestión." },
+                { t: "Contabilizar las faltas de los alumnos para aplicar sanciones.", c: false, r: "Incorrecto. Su fin es el seguimiento y respaldo de decisiones pedagógicas." },
+                { t: "Almacenar datos personales de las familias para uso externo.", c: false, r: "Incorrecto. Los datos son confidenciales y solo para uso institucional." },
+                { t: "Cumplir con un requisito burocrático sin impacto en el aula.", c: false, r: "Incorrecto. Fortalece la calidad educativa y el seguimiento de trayectorias." }
             ]
         },
         {
-            q: "Si un alumno se inscribe, ¿qué documentación es esencial en su legajo personal? [cite: 23, 24]",
+            q: "En el ingreso de un estudiante, ¿qué documentación es obligatoria en su legajo?",
             options: [
-                { t: "DNI, partida de nacimiento, ficha médica e informes pedagógicos. [cite: 38, 39, 40, 41]", c: true, r: "¡Correcto! Es la documentación base para el seguimiento escolar. [cite: 24]" },
-                { t: "Solo una foto y el número de teléfono de contacto.", c: false, r: "Insuficiente. Se requiere documentación legal como el DNI y la partida de nacimiento. [cite: 38, 39]" },
-                { t: "Cualquier dibujo que el alumno haya realizado en el jardín.", c: false, r: "No. Se deben incluir boletines, certificados e informes oficiales. [cite: 24, 44]" },
-                { t: "El historial de navegación de internet de su casa.", c: false, r: "Incorrecto. Solo se incluye información institucional relevante. [cite: 9, 65]" }
+                { t: "DNI, partida de nacimiento, ficha médica e informes pedagógicos.", c: true, r: "Correcto. Estos documentos garantizan el derecho a la educación y el seguimiento." },
+                { t: "Certificados de conducta emitidos por la policía local.", c: false, r: "Incorrecto. Se solicitan documentos civiles y pedagógicos básicos." },
+                { t: "Copia de contratos laborales de los padres o tutores.", c: false, r: "Incorrecto. Esa información no forma parte del legajo escolar del alumno." },
+                { t: "Registros de actividades extracurriculares de años previos.", c: false, r: "Incorrecto. Lo primordial es la documentación legal y de salud oficial." }
             ]
         },
         {
-            q: "¿Cómo se deben organizar y clasificar los documentos dentro del legajo? [cite: 31, 32]",
+            q: "¿Qué criterio se debe seguir para clasificar la documentación?",
             options: [
-                { t: "Por orden cronológico, tipo de documentación y área institucional. [cite: 33, 34, 35]", c: true, r: "¡Bien! Esto permite una rápida localización de antecedentes. [cite: 48]" },
-                { t: "Al azar, a medida que van llegando los papeles a la preceptoría.", c: false, r: "Mal. Esto causaría pérdida de información y desorganización institucional. [cite: 48, 86]" },
-                { t: "Por el color de las hojas para que el legajo se vea estético.", c: false, r: "No. Se debe seguir un criterio organizativo funcional. [cite: 32]" },
-                { t: "Únicamente por el nombre del docente que firma el acta.", c: false, r: "Incorrecto. El orden cronológico y el tipo de documento son prioritarios. [cite: 33, 34]" }
+                { t: "Orden cronológico, tipo de documentación y área institucional.", c: true, r: "Correcto. Este orden facilita la localización y el respaldo legal." },
+                { t: "Alfabéticamente por el nombre de pila de los padres.", c: false, r: "Incorrecto. Se organiza por el titular (alumno/docente) y fecha." },
+                { t: "Por el grado de afinidad del preceptor con el estudiante.", c: false, r: "Incorrecto. Los criterios deben ser profesionales y normativos." },
+                { t: "Según la urgencia con la que se recibió el documento.", c: false, r: "Incorrecto. Debe seguir una estructura lógica y permanente." }
             ]
         },
         {
-            q: "¿Quiénes están autorizados para acceder a los legajos institucionales? [cite: 49, 50]",
+            q: "¿Quién tiene autorización para acceder a los legajos institucionales?",
             options: [
-                { t: "Equipo directivo, secretaría, preceptores y autoridades ministeriales. [cite: 51, 52, 53, 55]", c: true, r: "¡Correcto! El acceso está restringido al personal autorizado. [cite: 50]" },
-                { t: "Cualquier persona que entre a la escuela y pida información.", c: false, r: "¡Peligro! Se debe respetar la confidencialidad y protección de datos. [cite: 57, 66]" },
-                { t: "Los alumnos para ver las notas de sus mejores amigos.", c: false, r: "No. Solo pueden acceder a la información que les corresponde. [cite: 56]" },
-                { t: "Personal de limpieza y mantenimiento de forma libre.", c: false, r: "Falso. El acceso es limitado por roles y necesidad institucional. [cite: 57, 62]" }
+                { t: "Equipo directivo, secretaría y preceptores encargados.", c: true, r: "Correcto. El acceso está restringido por roles y confidencialidad." },
+                { t: "Cualquier docente que trabaje en la misma zona escolar.", c: false, r: "Incorrecto. Solo accede el personal directamente responsable del seguimiento." },
+                { t: "Los alumnos delegados para colaborar con la organización.", c: false, r: "Incorrecto. Los alumnos no pueden manejar datos sensibles de sus pares." },
+                { t: "Representantes de empresas de servicios que visitan la escuela.", c: false, r: "Incorrecto. Viola la Ley de Protección de Datos Personales." }
             ]
         },
         {
-            q: "¿Qué medidas aseguran la confidencialidad de la información? [cite: 58, 59]",
+            q: "¿Cuál es la medida principal para asegurar la confidencialidad?",
             options: [
-                { t: "Archivos en armarios cerrados y sistemas con contraseña. [cite: 60, 61]", c: true, r: "¡Muy bien! Esto evita la divulgación de información sensible. [cite: 66]" },
-                { t: "Dejar los legajos sobre el mostrador de entrada para fácil acceso.", c: false, r: "No. Deben estar resguardados bajo llave o seguridad digital. [cite: 60, 61]" },
-                { t: "Compartir las claves de seguridad con los delegados de curso.", c: false, r: "Falso. Solo el personal responsable debe tener acceso. [cite: 50, 62]" },
-                { t: "Publicar las actas de disciplina en la red social de la escuela.", c: false, r: "¡Error grave! Viola la ética profesional y la confidencialidad. [cite: 65, 66]" }
+                { t: "Resguardo en armarios bajo llave y acceso limitado por roles.", c: true, r: "Correcto. Es vital proteger la información sensible del alumno y docente." },
+                { t: "Escanear todo y publicarlo en la nube de libre acceso.", c: false, r: "Incorrecto. La digitalización también requiere claves y seguridad." },
+                { t: "Dejar los legajos en la sala de profesores para consulta rápida.", c: false, r: "Incorrecto. Deben estar en lugares seguros y supervisados." },
+                { t: "Entregar copias de las actas a cualquier persona que las solicite.", c: false, r: "Incorrecto. Se debe mediar una orden o justificación legal para el acceso." }
             ]
         },
         {
-            q: "¿Cuándo se deben actualizar y mantener los legajos? [cite: 67, 72]",
+            q: "¿Cuándo se deben actualizar los legajos institucionales?",
             options: [
-                { t: "De forma periódica y ante cambios como pases, sanciones o licencias. [cite: 69, 71]", c: true, r: "¡Correcto! El mantenimiento implica una actualización constante. [cite: 73]" },
-                { t: "Solamente una vez al año, antes de las vacaciones de invierno.", c: false, r: "Insuficiente. Debe haber un registro inmediato de nueva documentación. [cite: 80]" },
-                { t: "Solo cuando el preceptor tiene tiempo libre y no hay alumnos.", c: false, r: "No. Es una tarea fundamental de la gestión administrativa diaria. [cite: 103, 106]" },
-                { t: "Únicamente si el Ministerio de Educación lo solicita formalmente.", c: false, r: "Falso. La revisión debe ser periódica y al cierre de trimestres. [cite: 69, 70]" }
+                { t: "De forma periódica y ante cambios de trayectoria o licencias.", c: true, r: "Correcto. El mantenimiento es constante para ser una herramienta útil." },
+                { t: "Únicamente cuando hay una auditoría del Ministerio.", c: false, r: "Incorrecto. Debe actualizarse día a día según ocurran novedades." },
+                { t: "Solamente al finalizar el ciclo lectivo de cada año.", c: false, r: "Incorrecto. Las novedades deben registrarse de inmediato." },
+                { t: "Una vez cada tres años para depurar papeles viejos.", c: false, r: "Incorrecto. Los antecedentes deben conservarse según la normativa." }
             ]
         },
         {
-            q: "¿Qué procedimiento técnico asegura que el legajo no sea alterado? [cite: 78, 79]",
+            q: "¿Qué técnica asegura que el legajo mantenga su integridad física?",
             options: [
-                { t: "Foliado y numeración de hojas y firma de responsables. [cite: 81, 84]", c: true, r: "¡Exacto! Esto asegura que la información sea veraz y completa. [cite: 87]" },
-                { t: "Pegar todas las hojas con cinta adhesiva transparente.", c: false, r: "Incorrecto. Se utiliza el foliado para mantener el control de los documentos. [cite: 81]" },
-                { t: "No dejar que nadie escriba nunca nada en los legajos.", c: false, r: "No. Se deben incorporar novedades pero con registro inmediato. [cite: 80]" },
-                { t: "Cambiar los nombres de los alumnos por códigos secretos.", c: false, r: "Falso. La información debe ser clara para el seguimiento de trayectorias. [cite: 11, 92]" }
+                { t: "Foliado y numeración correlativa de todas las fojas.", c: true, r: "Correcto. Evita la pérdida o alteración de documentos oficiales." },
+                { t: "Uso de ganchos metálicos sin ningún orden específico.", c: false, r: "Incorrecto. El desorden puede llevar a la pérdida de información legal." },
+                { t: "Separar cada hoja en carpetas diferentes según el tema.", c: false, r: "Incorrecto. El legajo debe estar unificado para un seguimiento coherente." },
+                { t: "Guardar solo fotocopias y descartar los originales.", c: false, r: "Incorrecto. Los originales son los documentos con validez legal." }
             ]
         },
         {
-            q: "¿Por qué son vitales los legajos para la gestión escolar? [cite: 88, 89]",
+            q: "¿Por qué los legajos son fundamentales para la trayectoria escolar?",
             options: [
-                { t: "Permiten tomar decisiones fundamentadas y garantizar continuidad pedagógica. [cite: 91, 95]", c: true, r: "¡Correcto! Fortalecen la calidad administrativa y pedagógica. [cite: 96]" },
-                { t: "Sirven para decorar la oficina del Director.", c: false, r: "Falso. Son una herramienta esencial de organización y registro. [cite: 108]" },
-                { t: "Son útiles para comparar qué escuela tiene más alumnos.", c: false, r: "No. Su función es el seguimiento de trayectorias individuales. [cite: 92]" },
-                { t: "Permiten evitar que los padres entren a la institución.", c: false, r: "Incorrecto. Facilitan la articulación entre familias y escuela. [cite: 104, 109]" }
+                { t: "Permiten fundamentar decisiones y garantizar la continuidad pedagógica.", c: true, r: "Correcto. Son la base para entender el recorrido de cada alumno." },
+                { t: "Ayudan a decidir qué alumnos reciben becas por buen comportamiento.", c: false, r: "Incorrecto. Su función es integral, no solo de premiación o castigo." },
+                { t: "Sirven para comparar el rendimiento de diferentes instituciones.", c: false, r: "Incorrecto. Se enfocan en el seguimiento interno de la propia escuela." },
+                { t: "Son solo para trámites de jubilación del personal docente.", c: false, r: "Incorrecto. Afectan directamente la vida escolar de los alumnos." }
             ]
         },
         {
-            q: "¿Cómo contribuye el preceptor a la gestión de estos legajos? [cite: 97, 98]",
+            q: "¿Cuál es el rol específico del preceptor en este proceso?",
             options: [
-                { t: "Registra asistencia, informa convivencia y actualiza datos del estudiante. [cite: 99, 100, 101]", c: true, r: "¡Excelente! Eres el puente entre lo administrativo y lo pedagógico. [cite: 106]" },
-                { t: "Su única función es vigilar el recreo y no toca los papeles.", c: false, r: "Falso. El preceptor ordena documentación diaria y detecta situaciones clave. [cite: 103, 105]" },
-                { t: "Debe esconder los legajos para que los docentes no los lean.", c: false, r: "No. Colabora con docentes para el seguimiento cercano del alumno. [cite: 104, 106]" },
-                { t: "Decide quién puede ser inscrito y quién no en la escuela.", c: false, r: "Incorrecto. Colabora con la gestión pero no toma decisiones de ingreso. [cite: 102, 103]" }
+                { t: "Registrar asistencia, convivencia y ordenar documentación diaria.", c: true, r: "Correcto. El preceptor es el puente entre lo administrativo y lo humano." },
+                { t: "Firmar los títulos oficiales sin supervisión del directivo.", c: false, r: "Incorrecto. Esa es una tarea de secretaría y dirección." },
+                { t: "Encargarse de la limpieza física de los archivos antiguos.", c: false, r: "Incorrecto. Su tarea es la gestión y registro de la vida del alumno." },
+                { t: "Evaluar los contenidos pedagógicos que dictan los profesores.", c: false, r: "Incorrecto. Esa es tarea de supervisores y directivos." }
             ]
         }
     ];
@@ -271,26 +270,26 @@
         container.innerHTML = "";
 
         if (opt.c) {
-            fb.innerText = opt.r;
+            fb.innerText = "¡RESPUESTA CORRECTA!\n" + opt.r;
             fb.className = "correct-msg";
         } else {
             lives--;
             document.getElementById('lives').innerText = "❤️".repeat(lives);
-            fb.innerText = opt.r;
+            fb.innerText = "RESPUESTA INCORRECTA.\n" + opt.r;
             fb.className = "error-msg";
             
             if (lives <= 0) {
                 setTimeout(() => {
                     alert("HAS PERDIDO TODOS LOS CORAZONES. El archivo escolar es un caos. Reintentar pasantía.");
-                    location.reload(); // Reinicia todo incluyendo la bienvenida
-                }, 1200);
+                    location.reload();
+                }, 1500);
                 return;
             }
         }
 
         const nextB = document.createElement('button');
         nextB.classList.add('btn', 'btn-next');
-        nextB.innerText = (currentIdx < gameData.length - 1) ? "SIGUIENTE SITUACIÓN" : "FINALIZAR";
+        nextB.innerText = (currentIdx < gameData.length - 1) ? "SIGUIENTE NIVEL" : "RESULTADO FINAL";
         nextB.onclick = () => {
             if (currentIdx < gameData.length - 1) {
                 currentIdx++;
@@ -307,9 +306,9 @@
 
     function showFinalMessage() {
         let msg = "";
-        if (lives === 3) msg = "¡FELICIDADES! ¡Respondiste TODO PERFECTAMENTE! Eres un GUARDIÁN EJEMPLAR. Tu pasantía es Excelente.";
-        else if (lives === 2) msg = "¡Felicidades! Completaste la pasantía. Tuviste algunos errores, pero has demostrado un gran manejo.";
-        else msg = "¡Sobreviviste! Completaste la pasantía con el último corazón. Te sugerimos repasar la normativa.";
+        if (lives === 3) msg = "¡EXCELENTE! Respondiste todo perfectamente. Eres un guardián ejemplar de la gestión escolar.";
+        else if (lives === 2) msg = "¡MUY BIEN! Has aprobado tu pasantía con un gran desempeño.";
+        else msg = "¡APROBADO! Lograste terminar el desafío. Sigue repasando la normativa para mejorar.";
         alert(msg);
     }
 </script>
