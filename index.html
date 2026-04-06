@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Preceptoría: El Desafío de los Legajos</title>
+    <link href="https://fonts.googleapis.com/css2?family=Special+Elite&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #f7f1e3;
+            --ink-color: #2c3e50;
+            --accent-color: #e74c3c;
+            --success-color: #27ae60;
+            --paper-texture: url("https://www.transparenttextures.com/patterns/aged-paper.png");
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Special Elite', serif; }
+
+        body {
+            background-color: var(--bg-color);
+            background-image: var(--paper-texture);
+            display: flex; justify-content: center; align-items: center; height: 100vh; overflow: hidden;
+            color: var(--ink-color);
+        }
+
+        #game-container {
+            width: 100%; max-width: 480px; height: 95vh;
+            border: 6px solid var(--ink-color); border-radius: 35px;
+            background: var(--bg-color); position: relative;
+            display: flex; flex-direction: column; box-shadow: 15px 15px 0px rgba(0,0,0,0.2);
+            overflow: hidden;
+        }
+
+        /* Efecto de parpadeo de cine antiguo */
+        #game-container::after {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background: url(https://media.giphy.com/media/oEI9uWU0WMrQmZJIkX/giphy.gif);
+            opacity: 0.03; pointer-events: none; border-radius: 30px;
+        }
+
+        #header {
+            padding: 15px 20px; display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 4px dashed var(--ink-color); background: rgba(0,0,0,0.02);
+            z-index: 10;
+        }
+
+        #level-tag { font-size: 0.9rem; font-weight: bold; text-transform: uppercase; }
+        .hearts { color: var(--accent-color); font-size: 1.6rem; text-shadow: 2px 2px 0px #fff; letter-spacing: 2px; }
+
+        #visual-area {
+            flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
+            padding: 10px; text-align: center; position: relative;
+        }
+
+        /* SVG del Maestro Amigable */
+        .teacher-sketch {
+            width: 160px; height: 160px;
+            animation: teacher-greet 4s infinite ease-in-out;
+            transform-origin: bottom center;
+        }
+
+        @keyframes teacher-greet {
+            0%, 100% { transform: rotate(-2deg) translateY(0px); }
+            50% { transform: rotate(2deg) translateY(-5px); }
+        }
+
+        #feedback {
+            font-weight: bold; margin-top: 10px; min-height: 1.4em; line-height: 1.2;
+            padding: 0 15px; font-size: 0.95rem;
+        }
+        .correct-msg { color: var(--success-color); }
+        .error-msg { color: var(--accent-color); }
+
+        #dialogue-box {
+            height: 55%; background: #fff; border-top: 5px solid var(--ink-color);
+            padding: 20px; border-radius: 0 0 30px 30px; display: flex; flex-direction: column;
+            position: relative; z-index: 5;
+        }
+
+        #question-text { font-size: 1.1rem; line-height: 1.3; margin-bottom: 15px; flex-shrink: 0; font-weight: bold; }
+
+        #options-container {
+            display: flex; flex-direction: column; gap: 8px; overflow-y: auto; padding-right: 5px;
+        }
+
+        .btn {
+            background: white; border: 3px solid var(--ink-color); padding: 10px 15px;
+            border-radius: 15px; cursor: pointer; text-align: left; font-size: 0.85rem;
+            transition: 0.2s; box-shadow: 4px 4px 0px var(--ink-color);
+            line-height: 1.2;
+        }
+
+        .btn:active { transform: translate(2px, 2px); box-shadow: 1px 1px 0px var(--ink-color); }
+
+        .btn-next {
+            background: var(--ink-color); color: var(--bg-color);
+            text-align: center; margin-top: 10px; font-weight: bold; font-size: 1rem;
+            box-shadow: 4px 4px 0px rgba(0,0,0,0.3);
+        }
+
+        /* Scrollbar estilizada */
+        #options-container::-webkit-scrollbar { width: 6px; }
+        #options-container::-webkit-scrollbar-thumb { background: var(--ink-color); border-radius: 3px; }
+
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <div id="header">
+        <div id="level-tag">PASANTÍA: NIVEL 1/10</div>
+        <div id="lives" class="hearts">❤️❤️❤️</div>
+    </div>
+
+    <div id="visual-area">
+        <svg class="teacher-sketch" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+            <path d="M30,80 Q50,70 70,80 L75,95 L25,95 Z" fill="none" stroke="#2c3e50" stroke-width="3"/>
+            <circle cx="50" cy="75" r="5" fill="none" stroke="#2c3e50" stroke-width="2"/>
+            <path d="M45,75 L35,70 L35,80 Z M55,75 L65,70 L65,80 Z" fill="#2c3e50"/>
+            <circle cx="50" cy="45" r="25" fill="#f7f1e3" stroke="#2c3e50" stroke-width="3"/>
+            <circle cx="40" cy="40" r="3" fill="#2c3e50"/>
+            <circle cx="60" cy="40" r="3" fill="#2c3e50"/>
+            <circle cx="40" cy="40" r="8" fill="none" stroke="#2c3e50" stroke-width="2"/>
+            <circle cx="60" cy="40" r="8" fill="none" stroke="#2c3e50" stroke-width="2"/>
+            <line x1="48" y1="40" x2="52" y2="40" stroke="#2c3e50" stroke-width="2"/>
+            <path d="M35,55 Q50,45 65,55 Q50,65 35,55 Z" fill="#2c3e50"/>
+            <path d="M42,65 Q50,70 58,65" fill="none" stroke="#2c3e50" stroke-width="2" stroke-linecap="round"/>
+            <path d="M30,30 Q40,15 50,20 Q60,10 70,25" fill="none" stroke="#2c3e50" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div id="feedback"></div>
+    </div>
+
+    <div id="dialogue-box">
+        <div id="question-text">Cargando...</div>
+        <div id="options-container"></div>
+    </div>
+</div>
+
+<script>
+    const gameData = [
+        {
+            q: "Imagina que el Supervisor te pide definir un legajo institucional según la norma. ¿Qué le respondes?",
+            options: [
+                { t: "Es la 'memoria documental' que reúne información administrativa, pedagógica y organizativa.", c: true, r: "¡Correcto! Es la memoria viva de la escuela." },
+                { t: "Es un archivo temporal donde guardamos los boletines del ciclo lectivo actual.", c: false, r: "Incorrecto. El legajo es el conjunto *ordenado* y *permanente* de documentos." },
+                { t: "Es una carpeta exclusiva para las sanciones y reportes disciplinarios.", c: false, r: "Falso. Incluye también aspectos pedagógicos y administrativos." },
+                { t: "Es el registro digital donde los docentes suben sus planificaciones mensuales.", c: false, r: "No. El legajo incluye documentación oficial y física, no solo planificaciones." }
+            ]
+        },
+        {
+            q: "La Directora te consulta sobre el propósito legal de estos registros. ¿Cuál es su función principal según la gestión?",
+            options: [
+                { t: "Respaldar decisiones pedagógicas y servir como respaldo legal ante reclamos.", c: true, r: "¡Exacto! Garantiza la transparencia y seguridad jurídica." },
+                { t: "Llevar un conteo para decidir qué alumnos repiten el año.", c: false, r: "Mal. Sirve para el *seguimiento* de trayectorias, no solo para castigar." },
+                { t: "Almacenar datos para venderlos a empresas de uniformes.", c: false, r: "¡Peligro! Eso viola la Ley de Protección de Datos." },
+                { t: "Tener papeles para llenar los armarios y que la secretaría parezca ocupada.", c: false, r: "Incorrecto. Su fin es la organización y el resguardo de info relevante." }
+            ]
+        },
+        {
+            q: "Un estudiante de pase llega a la escuela. ¿Cuál de estos documentos NO es obligatorio incluir en su legajo?",
+            options: [
+                { t: "DNI y Partida de Nacimiento.", c: false, r: "Error. Esos son datos personales básicos y obligatorios." },
+                { t: "Certificados analíticos de estudios previos.", c: false, r: "Falso. Son necesarios para la continuidad pedagógica." },
+                { t: "Ficha médica y registros de vacunación.", c: false, r: "No. La salud es fundamental para el ingreso." },
+                { t: "Una copia de su diario personal del año anterior.", c: true, r: "¡Correcto! El diario personal no es documentación institucional." }
+            ]
+        },
+        {
+            q: "Te toca ordenar las actas de convivencia. ¿Bajo qué criterio principal las clasificarías?",
+            options: [
+                { t: "Por la gravedad de la falta commetida.", c: false, r: "Mal. El criterio general es por tipo de documentación, orden cronológico y área." },
+                { t: "Por el color del bolígrafo con el que se firmaron.", c: false, r: "Incorrecto. Se deben usar criterios organizativos funcionales." },
+                { t: "Orden cronológico, tipo de documentación y área institucional.", c: true, r: "¡Bien! Así permitimos una rápida localización." },
+                { t: "Alfabéticamente según el nombre de la madre del alumno.", c: false, r: "Falso. Se organiza por el alumno y luego cronológicamente." }
+            ]
+        },
+        {
+            q: "Un padre muy enojado exige ver el legajo del preceptor de su hijo para ver si está capacitado. ¿Qué haces?",
+            options: [
+                { t: "Se lo das inmediatamente para calmar su enojo.", c: false, r: "¡No! Eso viola la confidencialidad del legajo docente." },
+                { t: "Niego el acceso. Solo el equipo directivo, secretaría y autoridades autorizadas acceden.", c: true, r: "¡Correcto! El acceso está restringido por roles." },
+                { t: "Le vendes una copia por una suma de dinero.", c: false, r: "¡Peligro! Eso es ilegal y antiético." },
+                { t: "Le dices que el preceptor no tiene legajo porque es personal auxiliar.", c: false, r: "Falso. Todo el personal tiene su legajo administrativo." }
+            ]
+        },
+        {
+            q: "¿Cómo se debe asegurar la confidencialidad de la información sensible?",
+            options: [
+                { t: "Publicando las actas disciplinarias en la cartelera de la entrada.", c: false, r: "¡Peligro! Viola la ética y la privacidad." },
+                { t: "Mediante armarios cerrados, contraseñas digitales y acceso limitado por roles.", c: true, r: "¡Muy bien! Resguardar la info es vital." },
+                { t: "Compartiendo las contraseñas con el centro de estudiantes.", c: false, r: "Mal. El acceso debe ser limitado y auditado." },
+                { t: "Haciendo copias de seguridad en un pendrive y perdiéndolo.", c: false, r: "Error. Se requiere un manejo responsable de los respaldos." }
+            ]
+        },
+        {
+            q: "¿Con qué frecuencia se deben analizar y actualizar los legajos institucionales?",
+            options: [
+                { t: "Solo cuando hay una inspección del Ministerio.", c: false, r: "Incorrecto. El mantenimiento debe ser periódico e inmediato." },
+                { t: "De forma periódica durante el ciclo lectivo y ante cambios importantes.", c: true, r: "¡Correcto! Es un proceso continuo." },
+                { t: "Una vez cada 5 años para hacer limpieza.", c: false, r: "Mal. Se deben actualizar datos incompletos y nueva doc." },
+                { t: "Solamente al cierre de cada trimestre.", c: false, r: "Falso. También ante pases, sanciones o licencias." }
+            ]
+        },
+        {
+            q: "Para garantizar que no se pierdan hojas, ¿qué procedimiento técnico es indispensable?",
+            options: [
+                { t: "Grapado y encuadernado de cada documento.", c: false, r: "No. Se prefiere el foliado y numeración para mantener flexibilidad." },
+                { t: "Foliado y numeración de hojas de forma correlativa.", c: true, r: "¡Sí! Esto asegura la integridad física del legajo." },
+                { t: "Escanear todo y quemar el papel original.", c: false, r: "Error. El papel original suele ser el respaldo legal." },
+                { t: "Plastificado individual de cada acta institucional.", c: false, r: "Incorrecto. Es costoso, poco práctico y dificulta nuevas incorporaciones." }
+            ]
+        },
+        {
+            q: "Desde una perspectiva pedagógica, ¿por qué son importantes los legajos?",
+            options: [
+                { t: "Permiten realizar seguimiento de trayectorias y tomar decisiones fundamentadas.", c: true, r: "¡Exacto! Son la base para la continuidad pedagógica." },
+                { t: "Sirven para comparar las notas entre los alumnos de un curso.", c: false, r: "Mal. Su fin es el seguimiento individual, no la competencia." },
+                { t: "Ayudan a los docentes a decidir a quién le ponen mejores notas.", c: false, r: "Incorrecto. Se usan para fundamentar decisiones pedagógicas, no para favoritismos." },
+                { t: "Son solo para trámites burocráticos sin impacto en el aula.", c: false, r: "Falso. Fortalecen la calidad educativa." }
+            ]
+        },
+        {
+            q: "Por último, como preceptor, ¿cuál es tu contribución clave a la gestión de legajos?",
+            options: [
+                { t: "Solo observar y reportar al secretario si falta algo.", c: false, r: "¡Falso! Tu rol es activo y diario." },
+                { t: "Registrar asistencia, convivencia, actualizar datos y ordenar documentación diaria.", c: true, r: "¡Maestro de la gestión! Has completado tu pasantía." },
+                { t: "Tomar las decisiones finales sobre las sanciones pedagógicas.", c: false, r: "No. Tu rol es registrar e informar, las decisiones son del directivo." },
+                { t: "Tener los legajos bajo llave en tu casa para que no se pierdan.", c: false, r: "¡Peligro! El resguardo es institucional, no personal." }
+            ]
+        }
+    ];
+
+    let currentIdx = 0;
+    let lives = 3;
+
+    function initGame() {
+        currentIdx = 0;
+        lives = 3;
+        updateHeader();
+        document.getElementById('feedback').innerText = "";
+        renderStep();
+    }
+
+    function updateHeader() {
+        document.getElementById('lives').innerText = "❤️".repeat(lives);
+        document.getElementById('level-tag').innerText = `PASANTÍA: NIVEL ${currentIdx + 1}/10`;
+    }
+
+    function renderStep() {
+        const data = gameData[currentIdx];
+        document.getElementById('question-text').innerText = data.q;
+        const container = document.getElementById('options-container');
+        container.innerHTML = "";
+
+        // Mezclar opciones para más dificultad
+        const shuffledOptions = shuffleArray([...data.options]);
+
+        shuffledOptions.forEach(opt => {
+            const b = document.createElement('button');
+            b.classList.add('btn');
+            b.innerText = opt.t;
+            b.onclick = () => checkAnswer(opt);
+            container.appendChild(b);
+        });
+    }
+
+    // Función simple para mezclar arrays
+    function shuffleArray(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+        return array;
+    }
+
+    function checkAnswer(opt) {
+        const fb = document.getElementById('feedback');
+        const container = document.getElementById('options-container');
+        container.innerHTML = ""; // Limpiar opciones para mostrar feedback
+
+        if (opt.c) {
+            fb.innerText = opt.r;
+            fb.className = "correct-msg";
+        } else {
+            lives--;
+            document.getElementById('lives').innerText = "❤️".repeat(lives);
+            fb.innerText = opt.r;
+            fb.className = "error-msg";
+            
+            if (lives <= 0) {
+                setTimeout(() => {
+                    alert("HAS PERDIDO TODOS LOS CORAZONES. El caos burocrático te ha superado. Reintentar pasantía desde cero.");
+                    initGame();
+                }, 1200);
+                return;
+            }
+        }
+
+        const nextB = document.createElement('button');
+        nextB.classList.add('btn', 'btn-next');
+        nextB.innerText = (currentIdx < gameData.length - 1) ? "CONTINUAR PASANTÍA" : "FINALIZAR";
+        nextB.onclick = () => {
+            if (currentIdx < gameData.length - 1) {
+                currentIdx++;
+                updateHeader();
+                document.getElementById('feedback').innerText = "";
+                renderStep();
+            } else {
+                showFinalMessage();
+                initGame();
+            }
+        };
+        container.appendChild(nextB);
+    }
+
+    function showFinalMessage() {
+        let msg = "";
+        if (lives === 3) {
+            msg = "¡FELICIDADES! ¡Respondiste TODO PERFECTAMENTE! Eres un GUARDIÁN EJEMPLAR del archivo escolar. Tu pasantía es Excelente.";
+        } else if (lives === 2) {
+            msg = "¡Felicidades! Completaste la pasantía. Tuviste algunos errores, pero has demostrado un gran manejo de los legajos institucionales.";
+        } else {
+            msg = "¡Sobreviviste! Completaste la pasantía con el último corazón. Te sugerimos repasar la Ley 26.206 y la confidencialidad de datos.";
+        }
+        alert(msg);
+    }
+
+    initGame();
+</script>
+</body>
+</html>
