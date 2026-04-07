@@ -101,7 +101,7 @@
     <div id="game-ui" class="hidden">
         <div id="header">
             <div id="level-tag">NIVEL 1/10</div>
-            <div id="lives" class="hearts">❤️❤️</div>
+            <div id="lives" class="hearts">❤️</div>
         </div>
 
         <div id="visual-area">
@@ -218,7 +218,7 @@
     ];
 
     let currentIdx = 0;
-    let lives = 2;
+    let lives = 1;
 
     function startGame() {
         document.getElementById('welcome-screen').classList.add('hidden');
@@ -228,7 +228,7 @@
 
     function initGame() {
         currentIdx = 0;
-        lives = 2;
+        lives = 1;
         updateHeader();
         document.getElementById('feedback').innerText = "";
         renderStep();
@@ -306,8 +306,7 @@
 
     function showFinalMessage() {
         let msg = "";
-        if (lives === 2) msg = "¡EXCELENTE! Respondiste todo perfectamente. Eres un guardián ejemplar de la gestión escolar.";
-        else msg = "¡APROBADO! Lograste terminar el desafío. Sigue repasando la normativa para mejorar.";
+        if (lives === 1) msg = "¡EXCELENTE! Respondiste todo perfectamente .Seras un gran preceptor.";
         alert(msg);
     }
 </script>
