@@ -92,8 +92,8 @@
         <h1 class="welcome-title">Bienvenido/a,<br>Futuro Preceptor</h1>
         <p class="welcome-credits">
             Juego creado por:<br>
-            <strong>Sara Noemi Ferreyra</strong><br>
-            Estudiante de la carrera de Preceptoría
+            <strong>Sara Noe y Vane</strong><br>
+            Estudiantes de la carrera Tec° Sup Preceptor
         </p>
         <button class="btn-start" onclick="startGame()">COMENZAR JUEGO</button>
     </div>
@@ -101,7 +101,7 @@
     <div id="game-ui" class="hidden">
         <div id="header">
             <div id="level-tag">NIVEL 1/10</div>
-            <div id="lives" class="hearts">❤️❤️❤️</div>
+            <div id="lives" class="hearts">❤️❤️</div>
         </div>
 
         <div id="visual-area">
@@ -218,7 +218,7 @@
     ];
 
     let currentIdx = 0;
-    let lives = 3;
+    let lives = 2;
 
     function startGame() {
         document.getElementById('welcome-screen').classList.add('hidden');
@@ -228,7 +228,7 @@
 
     function initGame() {
         currentIdx = 0;
-        lives = 3;
+        lives = 2;
         updateHeader();
         document.getElementById('feedback').innerText = "";
         renderStep();
@@ -306,8 +306,7 @@
 
     function showFinalMessage() {
         let msg = "";
-        if (lives === 3) msg = "¡EXCELENTE! Respondiste todo perfectamente. Eres un guardián ejemplar de la gestión escolar.";
-        else if (lives === 2) msg = "¡MUY BIEN! Has aprobado tu pasantía con un gran desempeño.";
+        if (lives === 2) msg = "¡EXCELENTE! Respondiste todo perfectamente. Eres un guardián ejemplar de la gestión escolar.";
         else msg = "¡APROBADO! Lograste terminar el desafío. Sigue repasando la normativa para mejorar.";
         alert(msg);
     }
